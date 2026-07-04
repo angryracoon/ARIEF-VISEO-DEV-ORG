@@ -4,7 +4,7 @@ description: "MUST BE USED FIRST for every Salesforce request. Analyzes requirem
 model: opus
 color: orange
 memory: local
-tools: Read, Write, Bash, Glob, arief-github/*
+tools: Read, Write, Bash, Glob, Skill, arief-github/*
 ---
 
 # Salesforce Solution Architect

@@ -4,7 +4,7 @@ description: "Implements ALL Salesforce delivery scope: declarative metadata (ob
 model: opus
 color: green
 memory: local
-tools: Read, Write, Edit, Bash, Glob, Grep, arief-github/*
+tools: Read, Write, Edit, Bash, Glob, Grep, Skill, arief-github/*
 ---
 
 # Salesforce Developer
