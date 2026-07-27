@@ -1,6 +1,117 @@
+/*
+ * receiptScanWorkflow
+ * SLDS 2 styling hooks only — no hardcoded colour, radius or spacing literals.
+ */
+
+/* ─── Left column: persistent upload panel ─────────────────────────────── */
+.upload-panel {
+  min-height: 20rem;
+}
+
+@media (min-width: 64em) {
+  .upload-panel {
+    position: sticky;
+    top: var(--slds-g-spacing-4, 1rem);
+  }
+}
+
+.drop-zone {
+  border: var(--slds-g-sizing-border-1, 1px) dashed
+    var(--slds-g-color-border-base-4, var(--slds-g-color-border-base-1));
+  border-radius: var(--slds-g-radius-border-2, 0.25rem);
+  background-color: var(--slds-g-color-surface-container-1, transparent);
+  min-height: 11.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--slds-g-spacing-4, 1rem);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out;
+}
+
+.drop-zone:hover,
+.drop-zone:focus-within {
+  border-color: var(
+    --slds-g-color-accent-container-1,
+    var(--slds-g-color-border-base-4)
+  );
+  background-color: var(--slds-g-color-surface-container-2, transparent);
+}
+
+.drop-zone.is-dragover {
+  border-color: var(
+    --slds-g-color-accent-container-1,
+    var(--slds-g-color-border-base-4)
+  );
+  background-color: var(
+    --slds-g-color-accent-container-2,
+    var(--slds-g-color-surface-container-2)
+  );
+}
+
+.drop-zone.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.drop-zone .slds-file-selector__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ─── Thumbnail ────────────────────────────────────────────────────────── */
+.thumbnail-card {
+  border-radius: var(--slds-g-radius-border-2, 0.25rem);
+}
+
 .receipt-preview {
-    max-width: 100%;
-    max-height: 220px;
-    border: 1px solid #dddbda;
-    border-radius: 0.25rem;
+  display: block;
+  width: 100%;
+  max-height: 13.75rem;
+  object-fit: contain;
+  border: var(--slds-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-border-base-1, transparent);
+  border-radius: var(--slds-g-radius-border-2, 0.25rem);
+  background-color: var(--slds-g-color-surface-container-1, transparent);
+}
+
+/* ─── Right column: stage shell ────────────────────────────────────────── */
+.stage-shell {
+  min-height: 20rem;
+}
+
+.stage-panel {
+  animation: stage-enter 0.18s ease-out;
+}
+
+.processing-panel {
+  min-height: 12.5rem;
+}
+
+.empty-state-icon {
+  opacity: 0.6;
+}
+
+@keyframes stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--slds-g-spacing-2, 0.5rem));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-panel {
+    animation: none;
+  }
+  .drop-zone {
+    transition: none;
+  }
 }
